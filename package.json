@@ -1,0 +1,1 @@
+{ "name": "fuel-trip-cost", "version": "1.0.0", "private": true, "description": "Fuel cost and trip split calculator with km/L, L/100km and mpg", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuel Trip Cost — what will this drive cost?</title>
+<meta name="description" content="Work out the fuel cost of a road trip: distance in km or miles, car efficiency in km/L, L/100 km or mpg, your fuel price, round trip, tolls and parking, and each passenger's share. Also how far your budget goes.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Fuel Trip Cost</h1><p>What will this drive cost, and what is each person's share?</p></header>
+<main>
+<section class="card">
+  <div class="row">
+    <label class="field">Distance (one way)<input id="distance" type="number" min="0" step="any" value="240"></label>
+    <label class="field">Unit<select id="distUnit"><option value="km">km</option><option value="mi">miles</option></select></label>
+    <label class="field"><span><input id="roundTrip" type="checkbox" checked> Round trip</span></label>
+  </div>
+  <div class="routes note">Quick fill (approximate road distance): <span id="routes"></span></div>
+  <div class="row">
+    <label class="field">Car uses<input id="eff" type="number" min="0" step="any" value="12"></label>
+    <label class="field">Unit<select id="effUnit"><option value="kmpl">km per litre</option><option value="l100">litres per 100 km</option><option value="mpgus">miles per gallon (US)</option><option value="mpguk">miles per gallon (UK)</option></select></label>
+    <label class="field">Fuel price per litre<input id="price" type="number" min="0" step="any" value="0.240"></label>
+    <label class="field">Currency<select id="cur"><option>OMR</option><option>AED</option><option>SAR</option><option>QAR</option><option>KWD</option><option>BHD</option><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+  </div>
+  <p class="note">The price shown is only an example. Enter today's price from your fuel station; Gulf fuel prices are set monthly.</p>
+  <div class="row">
+    <label class="field">Tolls, parking, other<input id="extras" type="number" min="0" step="any" value="0"></label>
+    <label class="field">People sharing<input id="people" type="number" min="1" max="20" value="1"></label>
+  </div>
+  <div class="big" id="big"></div>
+  <p id="shares" aria-live="polite"></p>
+  <p id="err" class="note" aria-live="polite"></p>
+  <div class="row"><button type="button" id="copy">Copy summary</button></div><p id="msg" class="note"></p>
+</section>
+<section class="card"><h2>How far does my budget go?</h2><div class="row"><label class="field">Budget<input id="budget" type="number" min="0" step="any" value="10"></label></div><p id="rangeOut" aria-live="polite"></p></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/fuel-trip-cost">Source on GitHub</a> · MIT</footer>
+<script src="fuel.js"></script><script src="app.js"></script>
+</body></html>
