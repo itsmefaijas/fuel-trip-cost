@@ -24,20 +24,30 @@
   <div class="routes note">Quick fill (approximate road distance): <span id="routes"></span></div>
   <div class="row">
     <label class="field">Car uses<input id="eff" type="number" min="0" step="any" value="12"></label>
-    <label class="field">Unit<select id="effUnit"><option value="kmpl">km per litre</option><option value="l100">litres per 100 km</option><option value="mpgus">miles per gallon (US)</option><option value="mpguk">miles per gallon (UK)</option></select></label>
-    <label class="field">Fuel price per litre<input id="price" type="number" min="0" step="any" value="0.240"></label>
+    <label class="field">Unit<select id="effUnit"><option value="kmpl">km per litre</option><option value="l100">litres per 100 km</option><option value="mpgus">miles per gallon (US)</option><option value="mpguk">miles per gallon (UK)</option><option value="kwh100">kWh per 100 km (electric)</option></select></label>
+    <label class="field"><span id="priceLab">Fuel price per litre</span><input id="price" type="number" min="0" step="any" value="0.240"></label>
     <label class="field">Currency<select id="cur"><option>OMR</option><option>AED</option><option>SAR</option><option>QAR</option><option>KWD</option><option>BHD</option><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
   </div>
   <p class="note">The price shown is only an example. Enter today's price from your fuel station; Gulf fuel prices are set monthly.</p>
   <div class="row">
     <label class="field">Tolls, parking, other<input id="extras" type="number" min="0" step="any" value="0"></label>
     <label class="field">People sharing<input id="people" type="number" min="1" max="20" value="1"></label>
+    <label class="field"><span><input id="driverFree" type="checkbox"> Driver does not pay</span></label>
+  </div>
+  <div class="row">
+    <label class="field">Driving<select id="adjust"><option value="0">Mostly highway</option><option value="10">Mixed (+10%)</option><option value="20">City or AC on full (+20%)</option><option value="30">Heavy load or roof box (+30%)</option></select></label>
+    <label class="field">Tank size (litres)<input id="tankL" type="number" min="0" step="any" value="60"></label>
+    <label class="field">Average speed (km/h)<input id="speed" type="number" min="0" value="100"></label>
   </div>
   <div class="big" id="big"></div>
   <p id="shares" aria-live="polite"></p>
   <p id="err" class="note" aria-live="polite"></p>
-  <div class="row"><button type="button" id="copy">Copy summary</button></div><p id="msg" class="note"></p>
+  <p id="tankOut"></p><p id="timeOut"></p>
+  <div class="row"><button type="button" id="copy">Copy summary</button><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="share">Copy link</button></div><p id="msg" class="note"></p>
 </section>
+<section class="card"><h2>Compare with another car or fuel grade</h2><div class="row"><label class="field">Other car uses (same unit)<input id="bEff" type="number" min="0" step="any" value="16"></label><label class="field">Its fuel price<input id="bPrice" type="number" min="0" step="any" value="0.229"></label></div><p id="cmpOut"></p></section>
+<section class="card"><h2>Daily commute</h2><div class="row"><label class="field">km a day (there and back)<input id="cKm" type="number" min="0" step="any" value="40"></label><label class="field">Working days a month<input id="cDays" type="number" min="1" max="31" value="22"></label></div><p id="comOut"></p></section>
+<section class="card"><h2>Find your real fuel use</h2><p class="note">Fill the tank to full each time and note the odometer and litres. After two fills you see what your car really uses.</p><form id="ff" class="row"><input id="fOdo" type="number" min="0" placeholder="Odometer km" aria-label="Odometer"><input id="fL" type="number" min="0" step="any" placeholder="Litres filled" aria-label="Litres filled"><button type="submit">Add fill-up</button></form><ul id="fills" class="fills"></ul><p id="realOut"></p><button type="button" id="useReal" hidden>Use this in the calculator</button></section>
 <section class="card"><h2>How far does my budget go?</h2><div class="row"><label class="field">Budget<input id="budget" type="number" min="0" step="any" value="10"></label></div><p id="rangeOut" aria-live="polite"></p></section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/fuel-trip-cost">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>

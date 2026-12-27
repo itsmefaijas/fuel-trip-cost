@@ -95,3 +95,7 @@ footer a{color:var(--blue);font-weight:600}
 @media print{.top{position:static;background:#fff;color:#000;border:0}.top button,form,.actions,footer{display:none}.card{border:0;box-shadow:none}body{background:#fff;color:#000}.total{color:#000;background:none}}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem}.big div{background:#f3f7fb;border-radius:.6rem;padding:.6rem}.big b{display:block;font-size:1.3rem}
 .routes button{margin:.2rem}
+
+/* v3 features */
+.fills{list-style:none;padding:0;font-size:.88rem}.fills li{padding:.25rem 0;border-bottom:1px solid var(--line)}.fills button{padding:.1rem .45rem;margin-left:.4rem}
+.btn{text-decoration:none}
