@@ -8,7 +8,7 @@ Find out what a drive will cost before you go. Enter the distance, how much fuel
 
 - Distance in km or miles, one way or round trip
 - Car efficiency in km per litre, litres per 100 km, miles per gallon (US or UK), or kWh per 100 km for electric cars
-- Any of ten currencies, with 3 decimals for OMR, KWD and BHD
+- Any of nine currencies, with 3 decimals for RO (Omani rial), KWD and BHD
 - Tolls, parking and other costs, split between up to 20 people in shares that add up exactly
 - Quick-fill buttons for common Gulf routes (approximate road distances)
 - CO₂ estimate for petrol, cost per km or mile
